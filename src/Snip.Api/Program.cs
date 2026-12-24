@@ -5,6 +5,8 @@ using Snip.Api.Clicks;
 using Snip.Api.Data;
 using Snip.Api.Health;
 using Snip.Api.Links;
+using Snip.Api.Middleware;
+using Snip.Api.RateLimiting;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,6 +38,7 @@ builder.Services.AddScoped<ClickFlusher>();
 builder.Services.AddScoped<LinkService>();
 builder.Services.AddHostedService<ClickFlushService>();
 
+builder.Services.AddSnipRateLimiting(builder.Configuration);
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -51,6 +54,7 @@ if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
     await scope.ServiceProvider.GetRequiredService<SnipDbContext>().Database.MigrateAsync();
 }
 
+app.UseRequestTiming();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -59,6 +63,8 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseRateLimiter();
 
 app.MapHealthChecks("/health");
 app.MapLinkEndpoints();

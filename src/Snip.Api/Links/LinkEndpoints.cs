@@ -1,4 +1,5 @@
 using Snip.Api.Caching;
+using Snip.Api.RateLimiting;
 
 namespace Snip.Api.Links;
 
@@ -14,8 +15,10 @@ public static class LinkEndpoints
         links.MapPost("/", CreateAsync)
             .WithName("CreateLink")
             .WithSummary("Shorten a URL")
+            .RequireRateLimiting(RateLimitingSetup.CreateLinkPolicy)
             .Produces<LinkResponse>(StatusCodes.Status201Created)
-            .ProducesValidationProblem();
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
         links.MapGet($"/{CodeRoute}", GetStatsAsync)
             .WithName("GetLinkStats")

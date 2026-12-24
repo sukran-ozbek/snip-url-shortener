@@ -25,7 +25,7 @@ public sealed class RedisClickCounter(
         }
         catch (RedisException ex)
         {
-            logger.LogWarning(ex, "Redis unavailable, writing click for {Code} to the database", code);
+            logger.LogWarning("Redis unavailable, writing click for {Code} to the database: {Error}", code, ex.Message);
             await links.AddClicksAsync(code, 1, ct);
         }
     }

@@ -17,7 +17,8 @@ public sealed class RedisLinkCache(IConnectionMultiplexer redis, ILogger<RedisLi
         }
         catch (RedisException ex)
         {
-            logger.LogWarning(ex, "Redis unavailable, reading link {Code} from the database", code);
+            // Message only: a stack trace on every request while Redis is down would flood the log.
+            logger.LogWarning("Redis unavailable, reading link {Code} from the database: {Error}", code, ex.Message);
             return CacheLookup.Bypass;
         }
     }
@@ -30,7 +31,7 @@ public sealed class RedisLinkCache(IConnectionMultiplexer redis, ILogger<RedisLi
         }
         catch (RedisException ex)
         {
-            logger.LogWarning(ex, "Could not cache link {Code}", code);
+            logger.LogWarning("Could not cache link {Code}: {Error}", code, ex.Message);
         }
     }
 }

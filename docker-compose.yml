@@ -25,5 +25,23 @@ services:
       timeout: 3s
       retries: 10
 
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=snip;Username=snip;Password=snip"
+      ConnectionStrings__Redis: "redis:6379"
+      Database__MigrateOnStartup: "true"
+      Swagger__Enabled: "true"
+      Snip__PublicBaseUrl: "http://localhost:8080"
+      # Raise for load tests, e.g. CREATE_LINK_LIMIT_PER_MINUTE=1000 docker compose up
+      RateLimiting__CreateLink__PermitLimit: "${CREATE_LINK_LIMIT_PER_MINUTE:-10}"
+    ports:
+      - "8080:8080"
+
 volumes:
   pgdata:

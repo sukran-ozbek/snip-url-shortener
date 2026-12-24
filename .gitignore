@@ -1,0 +1,33 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# Test results / coverage
+TestResults/
+coverage*/
+*.trx
+
+# Benchmark output
+scripts/results/
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Python
+__pycache__/
+
+# Secrets
+.env
+appsettings.*.local.json
+*.pfx
+
+# OS
+.DS_Store
+Thumbs.db

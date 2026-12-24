@@ -1,3 +1,5 @@
+using Snip.Api.Caching;
+
 namespace Snip.Api.Links;
 
 public static class LinkEndpoints
@@ -49,15 +51,21 @@ public static class LinkEndpoints
     private static async Task<IResult> GetStatsAsync(string code, LinkService service, TimeProvider time, CancellationToken ct)
     {
         var link = await service.GetAsync(code, ct);
-        return link is null
-            ? Results.NotFound()
-            : Results.Ok(new LinkStatsResponse(
-                link.Code, link.TargetUrl, link.Clicks, link.CreatedAt, link.ExpiresAt, link.IsExpired(time.GetUtcNow())));
+        if (link is null)
+        {
+            return Results.NotFound();
+        }
+
+        // Clicks in the database plus the ones still waiting in Redis.
+        var clicks = link.Clicks + await service.GetPendingClicksAsync(code);
+        return Results.Ok(new LinkStatsResponse(
+            link.Code, link.TargetUrl, clicks, link.CreatedAt, link.ExpiresAt, link.IsExpired(time.GetUtcNow())));
     }
 
-    private static async Task<IResult> RedirectAsync(string code, LinkService service, CancellationToken ct)
+    private static async Task<IResult> RedirectAsync(string code, LinkService service, HttpContext http, CancellationToken ct)
     {
         var result = await service.ResolveAsync(code, ct);
+        http.SetCacheStatus(result.Cache);
 
         // 302, not 301: browsers cache permanent redirects and would skip the click counter.
         return result.Status switch

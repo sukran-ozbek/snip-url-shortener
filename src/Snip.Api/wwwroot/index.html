@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snip · URL shortener</title>
+  <meta name="description" content="Shorten a link, share it and count its clicks. Demo client for the Snip API.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner">Portfolio demo. Short links live in a shared demo database and may be cleared at any time.</div>
+  <header class="top">
+    <div class="brand">Sn<span>ip</span></div>
+    <nav>
+      <a href="/swagger">API docs</a>
+      <a href="https://github.com/sukran-ozbek/snip-url-shortener">Code</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 760px;">
+    <h1>Shorten a link</h1>
+    <p class="lead">Paste a long URL, get a short one, and see how many times it was opened.</p>
+
+    <section class="card">
+      <div id="error" class="error hidden"></div>
+      <form id="shorten-form">
+        <div class="field">
+          <label for="url">Long URL</label>
+          <input id="url" type="url" required placeholder="https://example.com/a/very/long/address">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="expires">Expires on (optional)</label>
+            <input id="expires" type="date">
+          </div>
+          <div class="field" style="flex: 0 0 auto;"><button id="submit" type="submit">Shorten</button></div>
+        </div>
+      </form>
+      <div id="result" class="ok hidden" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <a id="short-url" class="mono" target="_blank" rel="noopener"></a>
+        <button id="copy" class="secondary small" type="button">Copy</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <h2 style="margin: 0;">Your links</h2>
+        <button id="refresh" class="secondary small" type="button">Refresh clicks</button>
+      </div>
+      <p class="muted" style="margin-top: 0;">Saved in this browser only.</p>
+      <table>
+        <thead><tr><th>Short link</th><th>Goes to</th><th class="num">Clicks</th><th></th></tr></thead>
+        <tbody id="links"></tbody>
+      </table>
+    </section>
+  </main>
+  <footer>Snip · ASP.NET Core 8 Minimal APIs, PostgreSQL, Redis cache-aside with graceful fallback</footer>
+  <script src="app.js"></script>
+</body>
+</html>

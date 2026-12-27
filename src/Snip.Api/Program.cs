@@ -66,6 +66,10 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger
     app.UseSwaggerUI();
 }
 
+// The demo client in wwwroot (index.html) talks to the API from the same origin.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseRateLimiter();
 
 app.MapHealthChecks("/health");

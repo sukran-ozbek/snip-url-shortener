@@ -5,6 +5,8 @@
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791)
 
+**Live API (Swagger UI):** https://snip-url-shortener-demo.vercel.app/swagger
+
 A small URL shortener built with **ASP.NET Core 8 Minimal APIs**, **Redis** and **PostgreSQL**.
 It turns a long URL into a short code and redirects visitors, serving hot links straight from Redis.
 

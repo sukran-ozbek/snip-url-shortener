@@ -11,6 +11,8 @@ using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.UseDatabaseUrlFromEnvironment();
+
 builder.Services.AddDbContext<SnipDbContext>((sp, options) =>
     options.UseNpgsql(sp.GetRequiredService<IConfiguration>().GetConnectionString("Default")));
 
